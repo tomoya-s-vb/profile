@@ -43,6 +43,7 @@ nav button[aria-current] { color: var(--main); font-weight: 700; box-shadow: ins
 .sns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
 .sns a { display: block; width: 60px; color: var(--sub); font-size: 11px; line-height: 1.4; text-decoration: none; }
 .sns svg { display: block; width: 44px; height: 44px; margin: 0 auto 4px; padding: 12px; border: 1px solid var(--line); border-radius: 50%; background: var(--card); }
+.sns img { display: block; width: 44px; height: 44px; margin: 0 auto 4px; object-fit: contain; }
 .sns a:hover { color: var(--main); }
 .orgs { display: grid; gap: 10px; margin-top: 22px; text-align: left; }
 .orgs li > * { display: block; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font-size: 14px; line-height: 1.6; text-decoration: none; }
