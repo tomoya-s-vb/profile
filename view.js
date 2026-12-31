@@ -1,7 +1,7 @@
 /* 中身のデータを HTML にする（書き込みや通信はしない）。
    データの形（作るのは tomoya-app の編集画面 profile/）：
    { name, kana, role, affiliation, photo（data: の画像）, footer,
-     links: [{ label, url }], orgs: [{ name, sub, url }],
+     links: [{ label, url, icon（公式のアイコン画像。なければ icons.js の印） }], orgs: [{ name, sub, url }],
      pages: [{ id, title, hidden, sections: [{ id, title, type, hidden, hero, wide, text, from, limit,
        items: [{ id, when, tag, title, org, url, image, text, more }] }] }] }
    pages が上のタブになり、先頭がホーム。hero はホームの上段（名前の横）に出す印。
@@ -90,7 +90,7 @@ function whoHtml(d) {
     ${has(d.kana) ? `<div class="kana">${esc(d.kana)}</div>` : ''}<h1>${esc(d.name)}</h1>
     ${has(d.role) ? `<div class="role">${esc(d.role)}</div>` : ''}
     ${linesOf(d.affiliation).map(t => `<div class="aff">${esc(t)}</div>`).join('')}
-    ${links.length ? `<ul class="sns">${links.map(l => { const n = esc(l.label || l.url); return `<li>${ext(safeUrl(l.url), `${snsIcon(safeUrl(l.url))}<span>${n}</span>`)}</li>`; }).join('')}</ul>` : ''}
+    ${links.length ? `<ul class="sns">${links.map(l => { const n = esc(l.label || l.url); return `<li>${ext(safeUrl(l.url), `${safeImage(l.icon) ? `<img src="${l.icon}" alt="">` : snsIcon(safeUrl(l.url))}<span>${n}</span>`)}</li>`; }).join('')}</ul>` : ''}
     ${orgs.length ? `<ul class="orgs">${orgs.map(o => { const b = `<b>${esc(o.name)}</b>${has(o.sub) ? `<small>${esc(o.sub)}</small>` : ''}`; return `<li>${safeUrl(o.url) ? ext(safeUrl(o.url), b) : `<div>${b}</div>`}</li>`; }).join('')}</ul>` : ''}</div>`;
 }
 
